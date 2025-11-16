@@ -1,0 +1,93 @@
+[
+    {
+        "id": 1,
+        "date": "2025-11-01",
+        "category": "Food",
+        "amount": 25.5,
+        "description": "Lunch at Italian restaurant"
+    },
+    {
+        "id": 2,
+        "date": "2025-11-02",
+        "category": "Transport",
+        "amount": 15.0,
+        "description": "Taxi fare to office"
+    },
+    {
+        "id": 3,
+        "date": "2025-11-03",
+        "category": "Entertainment",
+        "amount": 45.0,
+        "description": "Movie tickets and popcorn"
+    },
+    {
+        "id": 4,
+        "date": "2025-11-04",
+        "category": "Food",
+        "amount": 12.75,
+        "description": "Coffee and breakfast"
+    },
+    {
+        "id": 5,
+        "date": "2025-11-05",
+        "category": "Shopping",
+        "amount": 89.99,
+        "description": "New headphones"
+    },
+    {
+        "id": 6,
+        "date": "2025-11-06",
+        "category": "Healthcare",
+        "amount": 50.0,
+        "description": "Doctor consultation"
+    },
+    {
+        "id": 7,
+        "date": "2025-11-07",
+        "category": "Food",
+        "amount": 18.5,
+        "description": "Dinner at fast food"
+    },
+    {
+        "id": 8,
+        "date": "2025-11-08",
+        "category": "Transport",
+        "amount": 30.0,
+        "description": "Uber to airport"
+    },
+    {
+        "id": 9,
+        "date": "2025-11-09",
+        "category": "Entertainment",
+        "amount": 75.0,
+        "description": "Concert tickets"
+    },
+    {
+        "id": 10,
+        "date": "2025-11-10",
+        "category": "Utilities",
+        "amount": 120.0,
+        "description": "Electricity bill"
+    },
+    {
+        "id": 11,
+        "date": "2025-11-11",
+        "category": "Food",
+        "amount": 22.0,
+        "description": "Groceries from supermarket"
+    },
+    {
+        "id": 12,
+        "date": "2025-11-11",
+        "category": "Hamza",
+        "amount": 10.0,
+        "description": "hamza"
+    },
+    {
+        "id": 13,
+        "date": "2025-11-16",
+        "category": "Khana",
+        "amount": 5999.99,
+        "description": "meaow meaow"
+    }
+]
