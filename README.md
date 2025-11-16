@@ -1,93 +1,69 @@
-# 💰 Expense Management System
+# Expense Management System
 
-A complete **Expense Management System** built with Python and Streamlit, implementing advanced data structures and following a strict 3-layer architecture.
+A complete Expense Management System built with Python and Streamlit. This project uses important data structures like List, Dictionary, Stack, Queue, Binary Search Tree, and Heap.
 
----
+## Project Overview
 
-## 🎯 Features
+This is a DSA (Data Structures and Algorithms) lab project that helps you manage your expenses. You can add, update, delete expenses, search and filter them, and see useful analytics.
 
-### Core Functionality
-- ✅ **Full CRUD Operations**: Add, Update, Delete, and View expenses
-- 🔍 **Advanced Filtering**: By category, date range, and amount range
-- 🔎 **Keyword Search**: Search expenses by description
-- 📊 **Sorting**: Sort by amount or date (ascending/descending)
-- 📈 **Analytics**: Total expenses, category-wise totals, monthly summaries
-- ⏮️ **Undo Operation**: Revert the last action using Stack
-- 🕒 **Recent Transactions**: View recent expenses using Queue
+## Features
 
-### Data Structures Implemented
-1. **List** - Primary storage for all expenses
-2. **Dictionary** - Category-wise expense organization
-3. **Stack** - Undo functionality (LIFO)
-4. **Queue (deque)** - Recent transactions tracking
-5. **Binary Search Tree (BST)** - Efficient amount-based operations
-6. **Heap (heapq)** - Top N highest/lowest expenses
+### What You Can Do
+- Add, Update, Delete, and View expenses
+- Filter expenses by category, date range, and amount range
+- Search expenses by keywords
+- Sort expenses by amount or date
+- See total expenses, category totals, and monthly summaries
+- Undo your last action using Stack
+- View recent transactions using Queue
 
----
+### Data Structures Used
+1. List - Stores all expenses
+2. Dictionary - Groups expenses by category
+3. Stack - For undo feature (Last In First Out)
+4. Queue - Tracks recent transactions
+5. Binary Search Tree - Helps search expenses by amount quickly
+6. Heap - Finds top highest and lowest expenses
 
-## 🏗️ Architecture
+## Project Structure
 
-The project follows a strict **3-layer architecture**:
+The project has 3 main layers:
 
-### 1. **Data Layer** (`data_layer.py`)
-- JSON file I/O operations
-- Load and save expenses
-- Data persistence
+### Layer 1: Data Layer (data_layer.py)
+- Reads and writes data to JSON file
+- Saves expenses permanently
 
-### 2. **Logic Layer** (`logic_layer.py`)
-- All business logic
-- CRUD operations
-- Data structure management (BST, Stack, Queue, Heap)
-- Filtering, sorting, searching algorithms
-- Summary and analytics generation
+### Layer 2: Logic Layer (logic_layer.py)
+- Contains all the main functions
+- CRUD operations (Create, Read, Update, Delete)
+- Filtering, sorting, and searching
+- Manages all data structures
 
-### 3. **Presentation Layer** (`app.py`)
-- Streamlit GUI
-- User interactions
-- Data visualization
-- Forms and input validation
+### Layer 3: Presentation Layer (app.py)
+- The user interface built with Streamlit
+- Forms, tables, and buttons
+- Shows data to the user
 
----
-
-## 📁 Project Structure
+## Files in This Project
 
 ```
 DSA Lab Project/
-│
-├── models.py              # Data models and data structures
-│   ├── Expense class
-│   ├── BinarySearchTree (BST)
-│   ├── UndoStack (Stack)
-│   └── RecentExpensesQueue (Queue)
-│
-├── data_layer.py          # Data persistence layer
-│   └── JSON read/write operations
-│
-├── logic_layer.py         # Business logic layer
-│   ├── CRUD operations
-│   ├── Filtering & searching
-│   ├── Sorting algorithms
-│   ├── BST operations
-│   ├── Heap operations
-│   └── Analytics & summaries
-│
-├── app.py                 # Streamlit GUI (Presentation layer)
-│   └── All UI components and pages
-│
-├── expenses.json          # Data storage file (auto-created)
-├── requirements.txt       # Python dependencies
-└── README.md              # This file
+├── models.py              - Contains Expense class, BST, Stack, Queue
+├── data_layer.py          - Handles JSON file operations
+├── logic_layer.py         - Main business logic and algorithms
+├── app.py                 - Streamlit user interface
+├── expenses.json          - Stores all expense data
+├── requirements.txt       - Python libraries needed
+└── README.md              - This file
 ```
 
----
+## How to Run This Project
 
-## 🚀 Installation & Setup
+### What You Need
+- Python 3.8 or newer
+- pip (comes with Python)
 
-### Prerequisites
-- Python 3.8 or higher
-- pip (Python package manager)
-
-### Step 1: Install Dependencies
+### Step 1: Install Required Libraries
 
 ```bash
 pip install -r requirements.txt
@@ -99,103 +75,65 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The application will automatically open in your default web browser at `http://localhost:8501`
+The app will open in your web browser automatically.
 
----
+## How to Use
 
-## 📖 Usage Guide
+### Dashboard
+- See total expenses, number of entries, and average amount
+- View recent transactions
+- Check category distribution
 
-### 1. **Dashboard** 📊
-- View overall statistics
-- See recent transactions (Queue)
-- Category distribution
+### Add Expense
+- Enter date, category, amount, and description
+- Click submit to save
+- Data automatically updates everywhere
 
-### 2. **Add Expense** ➕
-- Fill in the form with date, category, amount, and description
-- Automatically saves to JSON
-- Updates all data structures
-
-### 3. **View All Expenses** 📋
-- See all expenses in a table
-- Delete expenses
+### View All Expenses
+- See all your expenses in a table
+- Delete any expense
 - Update existing expenses
 
-### 4. **View by Category** 🏷️
-- Filter expenses using the category dictionary
-- See category totals
+### View by Category
+- Select a category from dropdown
+- See all expenses in that category
+- Uses Dictionary for fast lookup
 
-### 5. **Search & Filter** 🔍
-- **Keyword Search**: Search in descriptions
-- **Date Range**: Filter by date
-- **Amount Range**: Filter by amount
-- **Exact Amount**: BST-based search
+### Search and Filter
+- Search by keywords in description
+- Filter by date range
+- Filter by amount range
+- Search by exact amount using BST
 
-### 6. **Sorted Views** 📈
-- Sort by amount (ascending/descending)
-- Sort by date (ascending/descending)
+### Sorted Views
+- Sort all expenses by amount
+- Sort all expenses by date
+- Choose ascending or descending order
 
-### 7. **BST Inorder View** 🌳
-- View expenses sorted by amount via BST inorder traversal
-- Demonstrates BST property
+### BST Inorder View
+- See expenses sorted by amount
+- This uses Binary Search Tree traversal
+- Shows how BST keeps data organized
 
-### 8. **Top/Lowest Expenses** 🔥
-- View top N highest expenses (Max Heap)
-- View top N lowest expenses (Min Heap)
+### Top and Lowest Expenses
+- View top 5 highest expenses
+- View top 5 lowest expenses
+- Uses Heap for efficient searching
 
-### 9. **Undo Last Action** ⏮️
-- Undo the last CRUD operation
-- Uses Stack (LIFO principle)
+### Undo Last Action
+- Undo your last add, update, or delete
+- Uses Stack (Last In First Out)
+- Can undo multiple times
 
-### 10. **Summary & Analytics** 📊
-- Total expenses and averages
-- Category-wise breakdown
-- Monthly summaries
-- Highest and lowest expenses
+### Summary and Analytics
+- Total of all expenses
+- Total for each category
+- Monthly breakdown
+- Highest and lowest expense
 
----
+## Data Storage
 
-## 🔧 Technical Details
-
-### Data Structures in Action
-
-#### **List**
-- Stores all expenses
-- Used for: iteration, filtering, searching
-
-#### **Dictionary**
-- Key: Category name
-- Value: List of expenses in that category
-- Used for: O(1) category lookup
-
-#### **Stack (UndoStack)**
-- Stores actions: `{action: 'add'|'delete'|'update', expense: ...}`
-- LIFO principle for undo operations
-- Used for: reverting last changes
-
-#### **Queue (deque)**
-- Maintains last 10 expenses
-- Used for: displaying recent transactions
-
-#### **Binary Search Tree**
-- Key: expense amount
-- Operations: insert, search, delete, inorder traversal
-- Used for: efficient amount-based searching and sorted retrieval
-
-#### **Heap**
-- Max Heap: finding top N highest expenses
-- Min Heap: finding top N lowest expenses
-- Time complexity: O(n log k)
-
----
-
-## 💾 Data Persistence
-
-- All data is stored in `expenses.json`
-- Automatically loads on startup
-- Auto-saves after every CRUD operation
-- Format: JSON array of expense objects
-
-### Example JSON Structure
+All expenses are saved in expenses.json file. The file looks like this:
 
 ```json
 [
@@ -205,119 +143,62 @@ The application will automatically open in your default web browser at `http://l
         "category": "Food",
         "amount": 25.50,
         "description": "Lunch at restaurant"
-    },
-    {
-        "id": 2,
-        "date": "2025-11-10",
-        "category": "Transport",
-        "amount": 15.00,
-        "description": "Taxi fare"
     }
 ]
 ```
 
----
+## Understanding the Data Structures
 
-## 🎨 GUI Features
+### List
+- Holds all expenses in order
+- Easy to add and remove items
+- Used for main storage
 
-### Streamlit Components Used
-- `st.text_input` - Text input fields
-- `st.number_input` - Numeric input
-- `st.date_input` - Date picker
-- `st.selectbox` - Dropdown menus
-- `st.table` - Static tables
-- `st.dataframe` - Interactive data tables
-- `st.metric` - Statistics display
-- `st.form` - Form submission
-- `st.tabs` - Tabbed interface
-- `st.columns` - Layout columns
+### Dictionary
+- Organizes expenses by category
+- Very fast to find expenses in a category
+- Key is category name, value is list of expenses
 
----
+### Stack
+- Remembers your actions
+- Last action is on top
+- When you undo, it removes the top action
 
-## 🧪 Example Workflow
+### Queue
+- Keeps track of last 10 expenses
+- First one added is first one removed when full
+- Shows recent activity
 
-1. **Add expenses** using the form
-2. **View all expenses** in the list
-3. **Filter by category** to see specific spending
-4. **Search** for specific items
-5. **View sorted** expenses by amount or date
-6. **Check BST inorder** to see sorted amounts
-7. **Find top 5** highest expenses using heap
-8. **Undo** if you made a mistake
-9. **View analytics** to understand spending patterns
+### Binary Search Tree (BST)
+- Organizes expenses by amount
+- Left side has smaller amounts, right side has larger amounts
+- Searching is very fast
 
----
+### Heap
+- Special tree structure
+- Quickly finds highest or lowest values
+- Used to get top 5 expenses
 
-## 📊 Data Flow
+## Common Problems and Solutions
 
-```
-User Input (Streamlit)
-    ↓
-Presentation Layer (app.py)
-    ↓
-Logic Layer (logic_layer.py)
-    ↓
-Data Structures (models.py)
-    ↓
-Data Layer (data_layer.py)
-    ↓
-JSON File (expenses.json)
-```
+### Problem: Streamlit not found
+Solution: Run `pip install streamlit`
 
----
+### Problem: expenses.json is missing
+Solution: The file will be created automatically when you first run the app
 
-## 🔒 Error Handling
+### Problem: Port already in use
+Solution: Run `streamlit run app.py --server.port 8502`
 
-- Input validation on all forms
-- File I/O error handling
-- Empty state handling
-- Graceful failure messages
+## What I Learn From This Project
 
----
+- How to use different data structures
+- When to use each data structure
+- How to build a 3-layer application
+- How to create a web interface with Streamlit
+- How to save data using JSON files
+- Sorting and searching algorithms
 
-## 🎓 Learning Outcomes
+## Author
 
-This project demonstrates:
-- **Data Structures**: Practical implementation of List, Dict, Stack, Queue, BST, Heap
-- **Algorithms**: Sorting, searching, tree traversal
-- **Architecture**: Clean 3-layer separation
-- **GUI Development**: Streamlit web applications
-- **File I/O**: JSON serialization and deserialization
-- **Python Best Practices**: Type hints, docstrings, modular code
-
----
-
-## 📝 License
-
-This project is created for educational purposes.
-
----
-
-## 👨‍💻 Author
-
-Created as a DSA Lab Project demonstrating advanced data structures and clean architecture.
-
----
-
-## 🆘 Troubleshooting
-
-### Issue: Streamlit not found
-**Solution**: Run `pip install streamlit`
-
-### Issue: expenses.json missing
-**Solution**: File is auto-created on first run
-
-### Issue: Port already in use
-**Solution**: Run `streamlit run app.py --server.port 8502`
-
----
-
-## 📞 Support
-
-For issues or questions, refer to:
-- Streamlit Documentation: https://docs.streamlit.io
-- Python Documentation: https://docs.python.org
-
----
-
-**Happy Expense Tracking! 💰**
+Created By Hamza Akmal

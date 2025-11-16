@@ -1,15 +1,5 @@
-"""
-Logic Layer Module
-Contains all business logic and operations
-Responsibilities:
-- CRUD operations
-- Filtering, Sorting, Searching
-- BST operations
-- Heap operations (top expenses)
-- Undo stack management
-- Recent queue management
-- Summary and analytics
-"""
+# This file contains all the main functions and logic
+# It manages CRUD operations, filtering, sorting, searching, and analytics
 
 import heapq
 from datetime import datetime
@@ -20,63 +10,64 @@ from data_layer import DataLayer
 
 
 class LogicLayer:
-    """
-    Logic Layer - core business logic
-    Manages all data structures and operations
-    """
+    # This class contains all the business logic
+    # It manages all our data structures
+    
     def __init__(self):
-        # Primary storage
+        # List to store all expenses
         self.expenses: List[Expense] = []
         
-        # Dictionary: category -> list of expenses
+        # Dictionary to group expenses by category
+        # Key is category name, value is list of expenses
         self.category_dict: Dict[str, List[Expense]] = defaultdict(list)
         
-        # Binary Search Tree (key: amount)
+        # Binary Search Tree organized by amount
         self.bst = BinarySearchTree()
         
-        # Undo stack
+        # Stack for undo feature
         self.undo_stack = UndoStack()
         
-        # Recent expenses queue
+        # Queue to track recent expenses
         self.recent_queue = RecentExpensesQueue(max_size=10)
         
-        # Data layer
+        # Data layer for file operations
         self.data_layer = DataLayer()
         
-        # Load existing data
+        # Load expenses from file when starting
         self.load_all_expenses()
     
-    # ========== DATA PERSISTENCE ==========
+    # Functions for loading and saving data
     
     def load_all_expenses(self):
-        """Load expenses from file and populate all data structures"""
+        # Load expenses from JSON file and put them in all data structures
         self.expenses = self.data_layer.load_expenses()
         self._rebuild_all_structures()
     
     def save_all_expenses(self):
-        """Save all expenses to file"""
+        # Save all expenses to JSON file
         return self.data_layer.save_expenses(self.expenses)
     
     def _rebuild_all_structures(self):
-        """Rebuild all data structures from expenses list"""
-        # Clear all structures
+        # Rebuild BST, dictionary, and queue from the expense list
+        # We need to do this after loading or updating expenses
+        
+        # Clear everything first
         self.category_dict.clear()
         self.bst.clear()
         self.recent_queue.clear()
         
-        # Rebuild
+        # Add each expense to all structures
         for expense in self.expenses:
             self.category_dict[expense.category].append(expense)
             self.bst.insert(expense)
             self.recent_queue.enqueue(expense)
     
-    # ========== CRUD OPERATIONS ==========
+    # CRUD Operations (Create, Read, Update, Delete)
     
     def add_expense(self, date: str, category: str, amount: float, description: str) -> Expense:
-        """
-        Add a new expense
-        Updates: list, dict, BST, queue, saves to file, pushes to undo stack
-        """
+        # Add a new expense
+        # This updates all data structures and saves to file
+        
         expense = Expense(date, category, amount, description)
         
         # Add to list
@@ -91,7 +82,7 @@ class LogicLayer:
         # Add to recent queue
         self.recent_queue.enqueue(expense)
         
-        # Push to undo stack
+        # Save action to undo stack
         self.undo_stack.push({
             'action': 'add',
             'expense': expense
@@ -103,11 +94,10 @@ class LogicLayer:
         return expense
     
     def update_expense(self, expense_id: int, date: str, category: str, amount: float, description: str) -> bool:
-        """
-        Update an existing expense
-        Returns True if successful, False if expense not found
-        """
-        # Find expense
+        # Update an existing expense
+        # Returns True if successful, False if expense not found
+        
+        # Find the expense
         expense = self._find_expense_by_id(expense_id)
         if expense is None:
             return False
@@ -115,16 +105,16 @@ class LogicLayer:
         # Save old state for undo
         old_expense = Expense(expense.date, expense.category, expense.amount, expense.description, expense.id)
         
-        # Update expense
+        # Update the expense
         expense.date = date
         expense.category = category
         expense.amount = amount
         expense.description = description
         
-        # Rebuild structures (necessary due to BST and category dict changes)
+        # Rebuild all structures because expense changed
         self._rebuild_all_structures()
         
-        # Push to undo stack
+        # Save to undo stack
         self.undo_stack.push({
             'action': 'update',
             'old_expense': old_expense,
@@ -137,11 +127,10 @@ class LogicLayer:
         return True
     
     def delete_expense(self, expense_id: int) -> bool:
-        """
-        Delete an expense by ID
-        Returns True if successful, False if expense not found
-        """
-        # Find expense
+        # Delete an expense by ID
+        # Returns True if successful, False if not found
+        
+        # Find the expense
         expense = self._find_expense_by_id(expense_id)
         if expense is None:
             return False
@@ -152,10 +141,10 @@ class LogicLayer:
         # Remove from list
         self.expenses = [e for e in self.expenses if e.id != expense_id]
         
-        # Rebuild structures
+        # Rebuild all structures
         self._rebuild_all_structures()
         
-        # Push to undo stack
+        # Save to undo stack
         self.undo_stack.push({
             'action': 'delete',
             'expense': deleted_expense
@@ -167,42 +156,41 @@ class LogicLayer:
         return True
     
     def _find_expense_by_id(self, expense_id: int) -> Optional[Expense]:
-        """Helper method to find expense by ID"""
+        # Helper function to find an expense by its ID
         for expense in self.expenses:
             if expense.id == expense_id:
                 return expense
         return None
     
-    # ========== UNDO OPERATION ==========
+    # Undo Feature
     
     def undo_last_action(self) -> Tuple[bool, str]:
-        """
-        Undo the last action
-        Returns: (success: bool, message: str)
-        """
+        # Undo the last action (add, update, or delete)
+        # Returns (success, message)
+        
         if self.undo_stack.is_empty():
             return False, "No actions to undo"
         
         action = self.undo_stack.pop()
         
         if action['action'] == 'add':
-            # Undo add = delete the expense
+            # Undo add means delete the expense
             expense = action['expense']
             self.expenses = [e for e in self.expenses if e.id != expense.id]
             self._rebuild_all_structures()
             self.save_all_expenses()
-            return True, f"Undone: Added expense (PKR{expense.amount})"
+            return True, f"Undone: Added expense (${expense.amount})"
         
         elif action['action'] == 'delete':
-            # Undo delete = add the expense back
+            # Undo delete means add the expense back
             expense = action['expense']
             self.expenses.append(expense)
             self._rebuild_all_structures()
             self.save_all_expenses()
-            return True, f"Undone: Deleted expense (PKR{expense.amount})"
+            return True, f"Undone: Deleted expense (${expense.amount})"
         
         elif action['action'] == 'update':
-            # Undo update = restore old expense
+            # Undo update means restore old values
             old_expense = action['old_expense']
             expense = self._find_expense_by_id(old_expense.id)
             if expense:
@@ -212,32 +200,32 @@ class LogicLayer:
                 expense.description = old_expense.description
                 self._rebuild_all_structures()
                 self.save_all_expenses()
-                return True, f"Undone: Updated expense (PKR{expense.amount})"
+                return True, f"Undone: Updated expense (${expense.amount})"
         
         return False, "Unknown action"
     
-    # ========== VIEW OPERATIONS ==========
+    # View Functions
     
     def get_all_expenses(self) -> List[Expense]:
-        """Get all expenses"""
+        # Get all expenses
         return self.expenses
     
     def get_expenses_by_category(self, category: str) -> List[Expense]:
-        """Get expenses for a specific category using dictionary"""
+        # Get expenses for a specific category using dictionary
         return self.category_dict.get(category, [])
     
     def get_all_categories(self) -> List[str]:
-        """Get all unique categories"""
+        # Get list of all categories
         return list(self.category_dict.keys())
     
     def get_recent_expenses(self) -> List[Expense]:
-        """Get recent expenses from queue"""
+        # Get recent expenses from queue
         return self.recent_queue.get_recent()
     
-    # ========== FILTERING ==========
+    # Filtering Functions
     
     def filter_by_date_range(self, start_date: str, end_date: str) -> List[Expense]:
-        """Filter expenses by date range"""
+        # Filter expenses between two dates
         filtered = []
         for expense in self.expenses:
             if start_date <= expense.date <= end_date:
@@ -245,50 +233,50 @@ class LogicLayer:
         return filtered
     
     def filter_by_amount_range(self, min_amount: float, max_amount: float) -> List[Expense]:
-        """Filter expenses by amount range"""
+        # Filter expenses by amount range
         return [e for e in self.expenses if min_amount <= e.amount <= max_amount]
     
     def filter_by_category(self, category: str) -> List[Expense]:
-        """Filter expenses by category"""
+        # Filter by category (same as get_expenses_by_category)
         return self.category_dict.get(category, [])
     
-    # ========== SEARCHING ==========
+    # Searching Functions
     
     def search_by_keyword(self, keyword: str) -> List[Expense]:
-        """Search expenses by keyword in description (case-insensitive)"""
+        # Search for keyword in description
         keyword = keyword.lower()
         return [e for e in self.expenses if keyword in e.description.lower()]
     
     def search_by_amount(self, amount: float) -> List[Expense]:
-        """Search expenses by exact amount using BST"""
+        # Search by exact amount using BST
         return self.bst.search(amount)
     
-    # ========== SORTING ==========
+    # Sorting Functions
     
     def sort_by_amount(self, ascending: bool = True) -> List[Expense]:
-        """Sort expenses by amount"""
+        # Sort expenses by amount
         return sorted(self.expenses, key=lambda e: e.amount, reverse=not ascending)
     
     def sort_by_date(self, ascending: bool = True) -> List[Expense]:
-        """Sort expenses by date"""
+        # Sort expenses by date
         return sorted(self.expenses, key=lambda e: e.date, reverse=not ascending)
     
     def get_bst_sorted_expenses(self) -> List[Expense]:
-        """Get expenses sorted by amount using BST inorder traversal"""
+        # Get expenses sorted by amount using BST inorder traversal
         return self.bst.inorder_traversal()
     
-    # ========== HEAP OPERATIONS ==========
+    # Heap Operations - Find Top K Expenses
     
     def get_top_expenses(self, n: int = 5) -> List[Expense]:
-        """Get top N highest expenses using max heap"""
+        # Get top N highest expenses using max heap
         if not self.expenses:
             return []
         
-        # Create max heap (negate amounts for max heap behavior)
+        # Create max heap (use negative amounts to make it max heap)
         heap = [(-expense.amount, expense) for expense in self.expenses]
         heapq.heapify(heap)
         
-        # Extract top N
+        # Get top N
         top = []
         for _ in range(min(n, len(heap))):
             _, expense = heapq.heappop(heap)
@@ -297,7 +285,7 @@ class LogicLayer:
         return top
     
     def get_lowest_expenses(self, n: int = 5) -> List[Expense]:
-        """Get top N lowest expenses using min heap"""
+        # Get top N lowest expenses using min heap
         if not self.expenses:
             return []
         
@@ -305,7 +293,7 @@ class LogicLayer:
         heap = [(expense.amount, expense) for expense in self.expenses]
         heapq.heapify(heap)
         
-        # Extract top N
+        # Get top N
         lowest = []
         for _ in range(min(n, len(heap))):
             _, expense = heapq.heappop(heap)
@@ -313,41 +301,41 @@ class LogicLayer:
         
         return lowest
     
-    # ========== SUMMARY & ANALYTICS ==========
+    # Summary and Analytics Functions
     
     def get_total_expenses(self) -> float:
-        """Calculate total of all expenses"""
+        # Calculate total of all expenses
         return sum(e.amount for e in self.expenses)
     
     def get_category_totals(self) -> Dict[str, float]:
-        """Get total expenses per category"""
+        # Get total for each category
         totals = {}
         for category, expenses in self.category_dict.items():
             totals[category] = sum(e.amount for e in expenses)
         return totals
     
     def get_monthly_summary(self) -> Dict[str, float]:
-        """Get total expenses per month (YYYY-MM format)"""
+        # Get total for each month (format: YYYY-MM)
         monthly = defaultdict(float)
         for expense in self.expenses:
-            month_key = expense.date[:7]  # Extract YYYY-MM
+            month_key = expense.date[:7]  # Get YYYY-MM from date
             monthly[month_key] += expense.amount
         return dict(monthly)
     
     def get_highest_expense(self) -> Optional[Expense]:
-        """Get the single highest expense"""
+        # Get the single highest expense
         if not self.expenses:
             return None
         return max(self.expenses, key=lambda e: e.amount)
     
     def get_lowest_expense(self) -> Optional[Expense]:
-        """Get the single lowest expense"""
+        # Get the single lowest expense
         if not self.expenses:
             return None
         return min(self.expenses, key=lambda e: e.amount)
     
     def get_statistics(self) -> Dict:
-        """Get comprehensive statistics"""
+        # Get overall statistics
         if not self.expenses:
             return {
                 'total': 0,
